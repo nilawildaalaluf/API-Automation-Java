@@ -1,6 +1,6 @@
 # QA_Automation - GoRest API Test (Rest Assured + TestNG)
 
-Project ini berisi automation test untuk endpoint GoRest Users:
+This project contains API automation tests for the GoRest Users endpoint:
 `https://gorest.co.in/public/v2/users`
 
 ## Tech Stack
@@ -11,97 +11,97 @@ Project ini berisi automation test untuk endpoint GoRest Users:
 - TestNG
 - Extent Reports
 
-## Struktur Project
+## Project Structure
 
-- `pom.xml` - dependency dan konfigurasi build
-- `src/test/java/org/example/base/BaseTest.java` - setup request/response spec
-- `src/test/java/org/example/config/ConfigManager.java` - baca konfigurasi test
-- `src/test/java/org/example/tests/GoRestUserTest.java` - test case API Users
-- `src/test/java/org/example/listeners/ExtentReportListener.java` - report listener
-- `src/test/resources/config.properties` - base URL + token API
-- `src/test/resources/testng.xml` - suite TestNG
+- `pom.xml` - dependencies and build configuration
+- `src/test/java/org/example/base/BaseTest.java` - request/response spec setup
+- `src/test/java/org/example/config/ConfigManager.java` - test configuration loader
+- `src/test/java/org/example/tests/GoRestUserTest.java` - API test cases for Users
+- `src/test/java/org/example/listeners/ExtentReportListener.java` - Extent report listener
+- `src/test/resources/config.properties` - base URL and API token
+- `src/test/resources/testng.xml` - TestNG suite definition
 
-## Prasyarat
+## Prerequisites
 
-1. JDK 17 terpasang
-2. Maven terpasang (atau Maven Wrapper)
-3. Internet aktif (akses ke `https://gorest.co.in` dan Maven Central)
-4. GoRest Bearer Token valid
+1. JDK 17 installed
+2. Maven installed (or Maven Wrapper)
+3. Internet access to `https://gorest.co.in` and Maven Central
+4. A valid GoRest Bearer token
 
 ## Setup
 
-### 1) Isi token GoRest
+### 1) Configure GoRest token
 
-Edit file `src/test/resources/config.properties`:
+Edit `src/test/resources/config.properties`:
 
 ```ini
 base.url=https://gorest.co.in/public/v2
-auth.token=PASTE_TOKEN_ANDA_DI_SINI
+auth.token=PASTE_YOUR_TOKEN_HERE
 ```
 
 ### 2) Set `JAVA_HOME` (Windows CMD)
 
-> Sesuaikan path JDK di mesin Anda.
+> Update the JDK path based on your local machine.
 
 ```bat
 setx JAVA_HOME "C:\Program Files\Java\jdk-17"
 setx PATH "%PATH%;%JAVA_HOME%\bin"
 ```
 
-Tutup lalu buka terminal/IDE kembali setelah set environment variable.
+Restart your terminal/IDE after setting environment variables.
 
-## Cara Menjalankan Test
+## Run Tests
 
-Jalankan dari root project (`C:\Automation\QA_Automation`):
+Run from the project root (`C:\Automation\QA_Automation`):
 
 ```bat
 mvn clean test
 ```
 
-Atau jalankan suite TestNG yang sudah dikonfigurasi di Surefire:
+Or run with the configured TestNG suite in Surefire:
 
 ```bat
 mvn test
 ```
 
-## Hasil Report
+## Report Output
 
-Setelah test selesai, buka report:
+After execution, open:
 
 - `test-output/ExtentReport.html`
 
-## Cakupan Test Saat Ini
+## Current Test Coverage
 
-`GoRestUserTest` mencakup skenario utama:
+`GoRestUserTest` currently includes:
 
-- GET list users
+- GET users list
 - GET user by id (valid/invalid)
 - POST create user (valid/invalid/without token)
 - PUT update user
 - PATCH partial update
 - DELETE user
-- response time check
-- validasi struktur JSON
+- Response time validation
+- JSON structure validation
 
 ## Troubleshooting
 
 ### 1) `JAVA_HOME environment variable is not defined correctly`
 
-Set `JAVA_HOME` ke folder JDK yang benar, lalu restart terminal/IDE.
+Set `JAVA_HOME` to the correct JDK folder and restart terminal/IDE.
 
 ### 2) `SSLHandshakeException / PKIX path building failed`
 
-Biasanya karena sertifikat TLS (proxy/corporate CA) belum dipercaya oleh Java.
+Usually caused by TLS certificate trust issues (proxy/corporate CA not trusted by Java).
 
-Pilihan solusi:
+Possible fixes:
 
-- Gunakan jaringan tanpa SSL inspection (misalnya hotspot pribadi)
-- Import sertifikat corporate CA ke Java truststore
-- Atur proxy Maven di `~/.m2/settings.xml`
+- Use a network without SSL inspection (for quick validation)
+- Import corporate CA certificate into Java truststore
+- Configure Maven proxy in `~/.m2/settings.xml`
 
 ### 3) `Error unmarshaling return header / java.io.EOFException`
 
-Cache Maven kemungkinan corrupt. Hapus cache lokal lalu download ulang:
+Maven local cache may be corrupted. Clear cache and re-download:
 
 ```bat
 rmdir /s /q "%USERPROFILE%\.m2\repository"
@@ -110,19 +110,18 @@ mvn -U clean test
 
 ### 4) `Cannot resolve symbol ExtentReports`
 
-Lakukan Maven reload project di IDE:
+Reload the Maven project in IDE:
 
-- IntelliJ: klik kanan `pom.xml` -> **Maven** -> **Reload Project**
+- IntelliJ: right-click `pom.xml` -> **Maven** -> **Reload Project**
 
-Jika masih gagal, jalankan lagi dependency refresh:
+If it still fails, refresh dependencies:
 
 ```bat
 mvn -U dependency:resolve
 ```
 
-## Catatan
+## Notes
 
-- Endpoint `POST/PUT/PATCH/DELETE` butuh token aktif.
-- Jika token invalid/expired, test terkait auth akan gagal dengan `401`.
-- Hindari commit token asli ke repository.
-
+- `POST/PUT/PATCH/DELETE` endpoints require an active token.
+- If the token is invalid or expired, auth-related tests will fail with `401`.
+- Do not commit real tokens to version control.
